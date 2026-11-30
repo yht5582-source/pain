@@ -699,7 +699,7 @@ function render(){
  h += '<h3>複評／升降階規則</h3>' + list(R.reassess);
  h += '<div class="note warn">這是治療模式建議，不是已核准的個人醫囑；使用前仍需核對院內藥品濃度、仿單、交互作用、禁忌與實際病況。</div>';
  $('result').innerHTML = h;
- $('printSummary').innerHTML = '<h2>病人資料摘要</h2><p>年齡 ' + s.age + ' 歲；體重 ' + (s.weight ?? '未填') + ' kg；eGFR ' + (s.egfr ?? '未知') + '；疼痛類型：' + esc(R.causeLabel) + '；功能目標：' + esc(s.goal) + '</p><p>勾選風險：' + (flagsOn.length ? esc(flagsOn.join('、')) : '無') + '</p>';
+ $('printSummary').innerHTML = '<section class="paper-decision"><h2>疼痛評估重點</h2><p>' + esc(R.sevLabel) + '（NRS ' + R.n + '/10）｜' + esc(R.causeLabel) + '</p>' + (R.warnings.length ? '<ul>' + R.warnings.map(x=>'<li>'+esc(x)+'</li>').join('') + '</ul>' : '') + '</section><h2>病人資料摘要</h2><p>年齡 ' + s.age + ' 歲；體重 ' + (s.weight ?? '未填') + ' kg；eGFR ' + (s.egfr ?? '未知') + '；疼痛類型：' + esc(R.causeLabel) + '；功能目標：' + esc(s.goal) + '</p><p>勾選風險：' + (flagsOn.length ? esc(flagsOn.join('、')) : '無') + '</p>';
  last = '疼痛等級：' + R.sevLabel + '（NRS ' + R.n + '/10）｜' + R.causeLabel + '｜目標：' + s.goal +
   '\n年齡 ' + s.age + ' 歲、體重 ' + (s.weight ?? '未填') + ' kg、eGFR ' + (s.egfr ?? '未知') + '\n勾選風險：' + (flagsOn.length ? flagsOn.join('、') : '無') +
   (R.adult && R.n > 0 ? '\nNSAID：' + CHIP[R.nsaid][1].split('：')[1] + '｜Morphine：' + (R.morphineAvoid?'避免':'可用') + '｜Paracetamol 每日上限 ' + R.para.maxG + ' g' + (R.para.ivContra ? '（IV 禁用）' : '') + (R.para.renalAdjust ? '（CrCl ≤30 需延長間隔、減量）' : '') : '') +
